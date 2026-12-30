@@ -16,4 +16,12 @@ Several feature classes are based on or credited to Hoogendoorn & Funk, *Machine
 
 Work with a consented or expressly reusable sensor dataset, synchronise and label sessions, then plot raw and filtered channels plus time/frequency features. Split whole workout sessions or participants before rolling-window extraction (never random overlapping windows across the train/test boundary). Build a simple classifier before comparing more complex sequence methods. No empirical results have been established here.
 
-The [audit branch](https://github.com/Ape12b/fitness_tracker/tree/portfolio-audit-2026-12-31) corrects local filter/PCA helpers and adds synthetic signal tests. Current notebooks remain historical until rerun against the corrected feature pipeline.
+## Run the helper tests on this branch
+
+Install NumPy, pandas, SciPy and scikit-learn in a Python environment and run:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The tests use an artificial 2 Hz signal with 30 Hz noise to check low-pass behavior, reject a Nyquist cutoff, and check that PCA keeps indexes and transforms new samples with its fitted training parameters. No personal workout recordings are needed. The legacy notebooks and attributed frequency feature classes remain unchanged and are not yet validated.
